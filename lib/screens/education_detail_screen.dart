@@ -8,6 +8,13 @@ class EducationDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final descriptionText = education.description.isEmpty
+        ? '-'
+        : education.description;
+    final starredByText = education.starredByNames.isEmpty
+        ? '-'
+        : education.starredByNames;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Education')),
       body: SingleChildScrollView(
@@ -20,15 +27,25 @@ class EducationDetailScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            Text(education.degree),
+            Text('ID: ${education.id ?? '-'}'),
             const SizedBox(height: 8),
-            Text('${education.startYear} - ${education.endYear}'),
+            Text('Gelar / Jurusan: ${education.degree}'),
             const SizedBox(height: 8),
-            Text(education.isActive ? 'Masih menempuh pendidikan' : 'Selesai'),
-            if (education.description.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              Text(education.description),
-            ],
+            Text('Periode: ${education.startYear} - ${education.endYear}'),
+            const SizedBox(height: 8),
+            Text(
+              'Status: ${education.isActive ? 'Masih menempuh pendidikan' : 'Selesai'}',
+            ),
+            const SizedBox(height: 8),
+            Text('Deskripsi: $descriptionText'),
+            const SizedBox(height: 8),
+            Text('Jumlah Star: ${education.starCount}'),
+            const SizedBox(height: 8),
+            Text(
+              'Status Star: ${education.isStarred ? 'Sudah diberi star' : 'Belum diberi star'}',
+            ),
+            const SizedBox(height: 8),
+            Text('Diberi Star Oleh: $starredByText'),
           ],
         ),
       ),
