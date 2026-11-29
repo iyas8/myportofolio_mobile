@@ -12,6 +12,9 @@ class Education {
     required this.endYear,
     this.description = '',
     this.isActive = true,
+    this.starCount = 0,
+    this.isStarred = false,
+    this.starredByNames = '',
   });
 
   factory Education.fromJson(Map<String, dynamic> json) =>
@@ -27,6 +30,12 @@ class Education {
   final String description;
   @JsonKey(defaultValue: true)
   final bool isActive;
+  @JsonKey(defaultValue: 0, includeToJson: false)
+  final int starCount;
+  @JsonKey(defaultValue: false, includeToJson: false)
+  final bool isStarred;
+  @JsonKey(defaultValue: '', includeToJson: false)
+  final String starredByNames;
 
   Map<String, dynamic> toJson() => _$EducationToJson(this);
 }
