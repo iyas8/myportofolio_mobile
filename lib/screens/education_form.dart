@@ -56,7 +56,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
       if (!mounted) return;
 
       final activeStatus = created.isActive ? 'Ya' : 'Tidak';
-      await showDialog<void>(
+      final goToList = await showDialog<bool>(
         context: context,
         builder: (dialogContext) {
           return AlertDialog(
@@ -77,8 +77,12 @@ class _EducationFormPageState extends State<EducationFormPage> {
             ),
             actions: [
               TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
+                onPressed: () => Navigator.pop(dialogContext, false),
                 child: const Text('OK'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: const Text('Lihat Education'),
               ),
             ],
           );
@@ -86,6 +90,15 @@ class _EducationFormPageState extends State<EducationFormPage> {
       );
 
       if (!mounted) return;
+      if (goToList == true) {
+        Navigator.popUntil(context, (route) => route.isFirst);
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const EducationListScreen()),
+        );
+        return;
+      }
+
       _formKey.currentState!.reset();
       setState(() {
         _school = '';
@@ -105,6 +118,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
           logoutFailed = true;
         }
         if (!mounted) return;
+        setState(() {
+          _isSubmitting = false;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -114,6 +130,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
             ),
           ),
         );
+        await ensureLoggedIn(context);
       } else if (error.statusCode == 403) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -301,17 +318,21 @@ class _EducationFormPageState extends State<EducationFormPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: _isSubmitting ? null : _submit,
                     child: _isSubmitting
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
                           )
-                        : const Text(
-                            'Save',
-                            style: TextStyle(color: Colors.white),
-                          ),
+                        : const Text('Save'),
                   ),
                 ),
               ),
